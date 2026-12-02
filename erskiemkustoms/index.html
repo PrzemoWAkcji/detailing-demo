@@ -52,6 +52,10 @@
           "Krasnystaw",
           "Włodawa",
           "Hrubieszów",
+          "Rejowiec Fabryczny",
+          "Sawin",
+          "Siedliszcze",
+          "Zamość",
           "Lublin"
         ],
         "openingHoursSpecification": [
@@ -728,6 +732,46 @@
       font-size: 0.93rem;
     }
 
+    /* Local SEO section & map */
+    .local-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .local-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .local-chip {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: #d6dce6;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    .map-wrap {
+      margin-top: 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--bg-card);
+    }
+
+    .map-wrap iframe {
+      width: 100%;
+      height: 280px;
+      border: 0;
+      display: block;
+      filter: grayscale(20%) invert(90%) contrast(92%);
+    }
+
     /* Contact */
     .contact-grid {
       display: grid;
@@ -809,7 +853,8 @@
       .estimator {
         grid-template-columns: 1.3fr 0.9fr;
       }
-      .contact-grid {
+      .contact-grid,
+      .local-grid {
         grid-template-columns: 1fr 1fr;
       }
       .mobile-bar {
@@ -833,6 +878,7 @@
         <li><a href="#uslugi">Usługi</a></li>
         <li><a href="#wycena">Wycena</a></li>
         <li><a href="#realizacje">Realizacje</a></li>
+        <li><a href="#okolica">Chełm</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a href="#kontakt">Kontakt</a></li>
       </ul>
@@ -1044,6 +1090,45 @@
       </div>
     </section>
 
+    <section id="okolica">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Lokalny serwis</div>
+          <h2>Studio detailingowe w Chełmie i wschodniej Lubelszczyźnie</h2>
+          <p class="section-desc">Przy ul. Nadtorowej 31 mamy dwustanowiskową halę przystosowaną do aplikacji folii PPF, zmiany koloru i powłok — bez konieczności jazdy z autem do Lublina czy Warszawy.</p>
+        </div>
+
+        <div class="local-grid">
+          <div class="contact-box">
+            <h3>Obszar obsługi i dogodny dojazd</h3>
+            <p style="color:var(--muted); font-size:0.93rem; margin-top:10px;">
+              Łatwy dojazd ze wszystkich osiedli Chełma (Dyrekcja, Śródmieście, Zachód, Słoneczne) oraz od strony trasy DK12 (kierunek Lublin / Dorohusk) i DW812 (Krasnystaw / Włodawa). Regularnie obsługujemy klientów z całego regionu.
+            </p>
+            <div class="local-chips">
+              <span class="local-chip">Chełm</span>
+              <span class="local-chip">Krasnystaw</span>
+              <span class="local-chip">Włodawa</span>
+              <span class="local-chip">Hrubieszów</span>
+              <span class="local-chip">Rejowiec Fabryczny</span>
+              <span class="local-chip">Sawin</span>
+              <span class="local-chip">Siedliszcze</span>
+              <span class="local-chip">Lublin</span>
+            </div>
+          </div>
+
+          <div class="contact-box">
+            <h3>Ochrona aut na lokalnych trasach</h3>
+            <p style="color:var(--muted); font-size:0.93rem; margin-top:10px;">
+              Jazda po DK12 i drogach powiatowych wokół Chełma to częste odpryski kamieni na masce, zderzaku i reflektorach — dlatego pakiet bezbarwnej folii ochronnej PPF Front w nowym aucie zwraca się już przy pierwszym sezonie.
+            </p>
+            <p style="color:var(--muted); font-size:0.93rem; margin-top:10px;">
+              Studio zostało wyróżnione w lokalnym plebiscycie gospodarczym <strong>Chełmskie Niedźwiedzie Biznesu</strong>, a każdą wycenę potwierdzamy podczas krótkich oględzin na miejscu.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="faq">
       <div class="container">
         <div class="section-head">
@@ -1114,6 +1199,10 @@
               <a href="https://www.facebook.com/ErskiemKustoms/" target="_blank" rel="noopener" class="btn btn-secondary">Profil na Facebooku</a>
             </div>
           </div>
+        </div>
+
+        <div class="map-wrap">
+          <iframe loading="lazy" title="Mapa dojazdu do ErskiemKustoms Chełm ul. Nadtorowa 31" src="https://maps.google.com/maps?q=ErskiemKustoms+ul.+Nadtorowa+31,+22-100+Che%C5%82m&t=&z=14&ie=UTF8&iwloc=&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
       </div>
     </section>

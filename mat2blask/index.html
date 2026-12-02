@@ -51,7 +51,10 @@
           "Powiat skierniewicki",
           "Żyrardów",
           "Łowicz",
-          "Rawa Mazowiecka"
+          "Rawa Mazowiecka",
+          "Mszczonów",
+          "Brzeziny",
+          "Bolimów"
         ],
         "openingHoursSpecification": [
           {
@@ -728,6 +731,46 @@
       display: block;
     }
 
+    /* Local SEO section & map */
+    .local-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .local-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .local-chip {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: #d6dce6;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    .map-wrap {
+      margin-top: 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--bg-card);
+    }
+
+    .map-wrap iframe {
+      width: 100%;
+      height: 280px;
+      border: 0;
+      display: block;
+      filter: grayscale(20%) invert(90%) contrast(92%);
+    }
+
     /* Contact */
     .contact-grid {
       display: grid;
@@ -809,7 +852,8 @@
       .estimator {
         grid-template-columns: 1.3fr 0.9fr;
       }
-      .contact-grid {
+      .contact-grid,
+      .local-grid {
         grid-template-columns: 1fr 1fr;
       }
       .mobile-bar {
@@ -833,6 +877,8 @@
         <li><a href="#uslugi">Usługi</a></li>
         <li><a href="#wycena">Wycena</a></li>
         <li><a href="#realizacje">Realizacje</a></li>
+        <li><a href="#okolica">Skierniewice</a></li>
+        <li><a href="#faq">FAQ</a></li>
         <li><a href="#kontakt">Kontakt</a></li>
       </ul>
       <a href="tel:+48603603741" class="btn btn-primary btn-sm">Zadzwoń: 603 603 741</a>
@@ -1035,6 +1081,45 @@
       </div>
     </section>
 
+    <section id="okolica">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Lokalny serwis</div>
+          <h2>Auto detailing dla Skierniewic i okolic</h2>
+          <p class="section-desc">Działamy na miejscu przy ul. Mszczonowskiej 18 — nie musisz zostawiać samochodu w Warszawie ani w Łodzi, żeby mieć studio klasy premium pod ręką.</p>
+        </div>
+
+        <div class="local-grid">
+          <div class="contact-box">
+            <h3>Wygodny dojazd z miasta i sąsiednich powiatów</h3>
+            <p style="color:var(--muted); font-size:0.93rem; margin-top:10px;">
+              Nasza hala przy ul. Mszczonowskiej 18 ma szybki wyjazd w stronę DK70 i trasy na Mszczonów oraz Żyrardów. Regularnie przyjmujemy auta z całych Skierniewic (Widok, Zadębie, Rawka, Maków) i okolicznych miejscowości w promieniu 30 km.
+            </p>
+            <div class="local-chips">
+              <span class="local-chip">Skierniewice</span>
+              <span class="local-chip">Żyrardów</span>
+              <span class="local-chip">Łowicz</span>
+              <span class="local-chip">Rawa Mazowiecka</span>
+              <span class="local-chip">Mszczonów</span>
+              <span class="local-chip">Bolimów</span>
+              <span class="local-chip">Głuchów</span>
+              <span class="local-chip">Brzeziny</span>
+            </div>
+          </div>
+
+          <div class="contact-box">
+            <h3>Ochrona dopasowana do lokalnych dróg</h3>
+            <p style="color:var(--muted); font-size:0.93rem; margin-top:10px;">
+              Codzienne dojazdy trasami wokół Skierniewic (DK70, dojazdy do A2 i S8), zimowa sól drogowa, błoto pośniegowe oraz parkowanie pod drzewami szybko niszczą bezbarwną warstwę lakieru. Jednoetapowe odświeżenie i powłoka ceramiczna skutecznie zabezpieczają auto na kilka sezonów i skracają czas mycia.
+            </p>
+            <p style="color:var(--muted); font-size:0.93rem; margin-top:10px;">
+              Jeśli przygotowujesz samochód do sprzedaży lub zwrotu z leasingu, w jeden dzień doprowadzimy wnętrze, szyby i lakier do stanu salonowego.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="faq">
       <div class="container">
         <div class="section-head">
@@ -1105,6 +1190,10 @@
               <a href="https://facebook.com/mat2blask" target="_blank" rel="noopener" class="btn btn-secondary">Zobacz realizacje na Facebooku</a>
             </div>
           </div>
+        </div>
+
+        <div class="map-wrap">
+          <iframe loading="lazy" title="Mapa dojazdu do Mat2blask Skierniewice ul. Mszczonowska 18" src="https://maps.google.com/maps?q=Mat2blask+ul.+Mszczonowska+18,+96-100+Skierniewice&t=&z=14&ie=UTF8&iwloc=&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
       </div>
     </section>
