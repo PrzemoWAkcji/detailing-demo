@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mat2blask Premium Auto Detailing | Skierniewice</title>
+  <meta name="description" content="Mat2blask Premium Auto Detailing Skierniewice – korekta lakieru, powłoki ceramiczne, przyciemnianie szyb, detailing wnętrza i renowacja skór. ul. Mszczonowska 18.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090b0f;
+      --bg-elevated: #11141b;
+      --bg-card: #161a23;
+      --border: #252b38;
+      --text: #f3f5f8;
+      --muted: #9aa3b2;
+      --accent: #d9a441;
+      --accent-hover: #ebb652;
+      --accent-soft: rgba(217, 164, 65, 0.14);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 80% 0%, rgba(217, 164, 65, 0.08), transparent 45%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 76px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 11, 15, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .brand-name span {
+      color: var(--accent);
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: none;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #090b0f;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 0.88rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(217, 164, 65, 0.35);
+      color: var(--accent);
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 800;
+      line-height: 1.05;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      margin-bottom: 16px;
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    .hero-lead {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-item strong {
+      display: block;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .meta-item span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .hero-card {
+      background: linear-gradient(145deg, var(--bg-card), #10131a);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+
+    .hero-card h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.45rem;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      color: var(--accent);
+    }
+
+    .check-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .check-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 0.94rem;
+      color: #d6dce6;
+    }
+
+    .check-dot {
+      flex: 0 0 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    /* Sections */
+    section {
+      padding: 60px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      margin-bottom: 32px;
+    }
+
+    .section-kicker {
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      max-width: 640px;
+      margin-top: 8px;
+      font-size: 0.96rem;
+    }
+
+    /* Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.2s;
+    }
+
+    .card:hover {
+      border-color: rgba(217, 164, 65, 0.55);
+    }
+
+    .card-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+      width: fit-content;
+      font-weight: 600;
+    }
+
+    /* Estimator */
+    .estimator {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .est-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+
+    .size-pills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .pill-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s;
+    }
+
+    .pill-btn span {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .pill-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .service-checks {
+      display: grid;
+      gap: 10px;
+    }
+
+    .srv-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.93rem;
+    }
+
+    .srv-option input {
+      accent-color: var(--accent);
+      width: 18px;
+      height: 18px;
+    }
+
+    .srv-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .est-summary {
+      background: var(--bg-card);
+      border: 1px solid rgba(217, 164, 65, 0.35);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .est-price {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .est-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Gallery placeholder */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .gallery-slot {
+      background: linear-gradient(135deg, #141821, #0e1118);
+      border: 1px dashed #323a4b;
+      border-radius: var(--radius);
+      padding: 26px 20px;
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .gallery-slot strong {
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .gallery-slot span {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .contact-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .contact-list li {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .contact-list small {
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .contact-list a,
+    .contact-list span {
+      color: var(--text);
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+    }
+
+    .contact-list a:hover {
+      color: var(--accent);
+    }
+
+    footer {
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    /* Sticky mobile CTA */
+    .mobile-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(17, 20, 27, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 820px) {
+      body {
+        padding-bottom: 0;
+      }
+      .nav-links {
+        display: flex;
+      }
+      .hero-grid {
+        grid-template-columns: 1.25fr 0.9fr;
+      }
+      .estimator {
+        grid-template-columns: 1.3fr 0.9fr;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .mobile-bar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">
+        <span class="brand-name">Mat<span>2</span>blask</span>
+        <span class="brand-sub">Premium Auto Detailing</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#uslugi">Usługi</a></li>
+        <li><a href="#wycena">Wycena</a></li>
+        <li><a href="#realizacje">Realizacje</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+      <a href="tel:+48603603741" class="btn btn-primary btn-sm">Zadzwoń: 603 603 741</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">Skierniewice • ul. Mszczonowska 18</div>
+          <h1>Przywracamy lakierowi <span>salonowy połysk</span> i trwałą ochronę</h1>
+          <p class="hero-lead">
+            Specjalizujemy się w korekcie lakieru, aplikacji powłok ochronnych i ceramicznych, przyciemnianiu szyb oraz kompleksowej pielęgnacji wnętrza w Skierniewicach.
+          </p>
+          <div class="hero-actions">
+            <a href="tel:+48603603741" class="btn btn-primary">Umów bezpłatne oględziny</a>
+            <a href="#wycena" class="btn btn-secondary">Sprawdź wstępną wycenę</a>
+          </div>
+          <div class="hero-meta">
+            <div class="meta-item">
+              <strong>5.0 / 5</strong>
+              <span>Oceny kierowców w katalogach</span>
+            </div>
+            <div class="meta-item">
+              <strong>Pon–Pt 09:00–17:00</strong>
+              <span>Sobota 09:00–14:00</span>
+            </div>
+            <div class="meta-item">
+              <strong>ul. Mszczonowska 18</strong>
+              <span>96-100 Skierniewice</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h3>Dlaczego kierowcy oddają nam swoje auta</h3>
+          <ul class="check-list">
+            <li><span class="check-dot">✓</span><span><strong>Indywidualne podejście do lakieru</strong> — przed pracą oceniamy stan powłoki i dobieramy bezpieczną metodę polerowania.</span></li>
+            <li><span class="check-dot">✓</span><span><strong>Ochrona na zimę i cały rok</strong> — powłoki ceramiczne chronią przed solą drogową, UV i brudem.</span></li>
+            <li><span class="check-dot">✓</span><span><strong>Wszystko w jednym miejscu</strong> — od zewnątrz (korekta, ceramika, szyby) po czyszczenie i renowację skór.</span></li>
+            <li><span class="check-dot">✓</span><span><strong>Przejrzyste zasady</strong> — dokładną wycenę i czas realizacji poznajesz przed rozpoczęciem prac.</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="uslugi">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Oferta studia</div>
+          <h2>Zakres usług w Skierniewicach</h2>
+          <p class="section-desc">Kompleksowa kosmetyka samochodowa dla aut nowych, używanych oraz przygotowywanych do sprzedaży.</p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card">
+            <div>
+              <div class="card-num">01 / LAKIER</div>
+              <h3>Korekta i polerowanie lakieru</h3>
+              <p>Usuwanie rys, kolistych śladów po myjniach automatycznych, zmatowień i hologramów. Wydobywamy głębię koloru i lustrzany połysk.</p>
+            </div>
+            <span class="card-tag">One-Step / Wieloetapowa</span>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-num">02 / OCHRONA</div>
+              <h3>Powłoki ochronne i ceramiczne</h3>
+              <p>Zabezpieczenie lakieru przed promieniowaniem UV, solą, ptasimi odchodami i mikrorysami. Wyraźna hydrofobowość ułatwia późniejsze mycie.</p>
+            </div>
+            <span class="card-tag">Ochrona przed solą i UV</span>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-num">03 / SZYBY</div>
+              <h3>Przyciemnianie szyb</h3>
+              <p>Estetyczne oklejanie szyb samochodowych foliami wysokiej jakości — mniejsze nagrzewanie wnętrza latem, więcej prywatności i ochrona przed UV.</p>
+            </div>
+            <span class="card-tag">Folie ochronne i przyciemniające</span>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-num">04 / WNĘTRZE</div>
+              <h3>Detailing wnętrza i renowacja skór</h3>
+              <p>Dokładne pranie tapicerki materiałowej, czyszczenie oraz impregnacja tapicerki skórzanej i elementów z tworzyw sztucznych.</p>
+            </div>
+            <span class="card-tag">Pranie, skóry, plastiki</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="wycena">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Kalkulator wstępny</div>
+          <h2>Dobierz pakiet dla swojego auta</h2>
+          <p class="section-desc">Wybierz gabaryt pojazdu oraz interesujące usługi, żeby wysłać gotowe zapytanie o wycenę.</p>
+        </div>
+
+        <div class="estimator">
+          <div>
+            <span class="est-label">1. Wybierz gabaryt samochodu</span>
+            <div class="size-pills" id="sizePills">
+              <button type="button" class="pill-btn active" data-mult="1" data-name="Małe auto / Hatchback">Małe auto<span>np. Polo, Yaris, Golf</span></button>
+              <button type="button" class="pill-btn" data-mult="1.15" data-name="Sedan / Kombi">Sedan / Kombi<span>np. Passat, BMW 3, A4</span></button>
+              <button type="button" class="pill-btn" data-mult="1.35" data-name="SUV / Van">SUV / Van<span>np. Tiguan, Q5, X5</span></button>
+            </div>
+
+            <span class="est-label">2. Wybierz usługi (możesz zaznaczyć kilka)</span>
+            <div class="service-checks" id="serviceChecks">
+              <label class="srv-option">
+                <span class="srv-left"><input type="checkbox" value="Korekta lakieru (odświeżenie)" data-min="800" data-max="1500" checked> Korekta i polerowanie lakieru</span>
+                <span>od 800 zł</span>
+              </label>
+              <label class="srv-option">
+                <span class="srv-left"><input type="checkbox" value="Powłoka ceramiczna" data-min="1200" data-max="2800"> Powłoka ceramiczna</span>
+                <span>od 1 200 zł</span>
+              </label>
+              <label class="srv-option">
+                <span class="srv-left"><input type="checkbox" value="Przyciemnianie szyb" data-min="450" data-max="900"> Przyciemnianie szyb</span>
+                <span>od 450 zł</span>
+              </label>
+              <label class="srv-option">
+                <span class="srv-left"><input type="checkbox" value="Detailing wnętrza / skóry" data-min="400" data-max="850"> Detailing wnętrza / pranie i skóry</span>
+                <span>od 400 zł</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="est-summary">
+            <div>
+              <span class="est-label">Orientacyjne widełki rynkowe</span>
+              <div class="est-price" id="estRange">800 – 1 500 zł</div>
+              <p class="est-note" id="estSelected" style="margin-top:10px;">Wybrane: Małe auto / Hatchback • Korekta lakieru</p>
+              <p class="est-note" style="margin-top:8px;">* Wstępny szacunek poglądowy — dokładną wycenę potwierdzamy po krótkich oględzinach auta w studiu lub na podstawie zdjęć.</p>
+            </div>
+            <div style="display:grid; gap:10px;">
+              <a id="estMailBtn" href="mailto:mat2blask@gmail.com" class="btn btn-primary">Wyślij konfigurację e-mailem</a>
+              <a href="tel:+48603603741" class="btn btn-secondary">Zadzwoń: +48 603 603 741</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="realizacje">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Portfolio</div>
+          <h2>Nasze realizacje</h2>
+          <p class="section-desc">Wersja robocza — tutaj wpinamy Wasze prawdziwe zdjęcia „Przed i Po” z Facebooka oraz studia.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-slot">
+            <strong>Korekta lakieru + Ceramika</strong>
+            <span>[Miejsce na zdjęcie 1 z Waszych realizacji w Skierniewicach]</span>
+          </div>
+          <div class="gallery-slot">
+            <strong>Przyciemnianie szyb</strong>
+            <span>[Miejsce na zdjęcie 2 z Waszych realizacji]</span>
+          </div>
+          <div class="gallery-slot">
+            <strong>Czyszczenie i impregnacja skór</strong>
+            <span>[Miejsce na zdjęcie 3 wnętrza „Przed / Po”]</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt" style="border-bottom: none;">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Kontakt i dojazd</div>
+          <h2>Mat2blask Premium Auto Detailing</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-box">
+            <h3>Dane kontaktowe</h3>
+            <ul class="contact-list">
+              <li>
+                <small>Telefon</small>
+                <a href="tel:+48603603741">+48 603 603 741</a>
+              </li>
+              <li>
+                <small>E-mail</small>
+                <a href="mailto:mat2blask@gmail.com">mat2blask@gmail.com</a>
+              </li>
+              <li>
+                <small>Adres studia</small>
+                <span>ul. Mszczonowska 18, 96-100 Skierniewice</span>
+              </li>
+              <li>
+                <small>Godziny otwarcia</small>
+                <span>Pon–Pt: 09:00 – 17:00 | Sob: 09:00 – 14:00</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="contact-box" style="display:flex; flex-direction:column; justify-content:space-between; gap:16px;">
+            <div>
+              <h3>Nawigacja i profile</h3>
+              <p style="color:var(--muted); font-size:0.93rem; margin-top:8px;">
+                Przed wizytą zadzwoń, aby upewnić się, że mamy wolne stanowisko na oględziny Twojego auta.
+              </p>
+            </div>
+            <div style="display:grid; gap:10px;">
+              <a href="https://maps.google.com/?cid=10952155658773311464" target="_blank" rel="noopener" class="btn btn-primary">Otwórz trasę w Google Maps</a>
+              <a href="https://facebook.com/mat2blask" target="_blank" rel="noopener" class="btn btn-secondary">Zobacz realizacje na Facebooku</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Mat2blask Premium Auto Detailing • ul. Mszczonowska 18, 96-100 Skierniewice
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a href="tel:+48603603741" class="btn btn-primary btn-sm">Zadzwoń teraz</a>
+    <a href="#wycena" class="btn btn-secondary btn-sm">Wycena online</a>
+  </div>
+
+  <script>
+    (function () {
+      const sizeButtons = document.querySelectorAll('.pill-btn');
+      const checkboxes = document.querySelectorAll('#serviceChecks input[type="checkbox"]');
+      const estRange = document.getElementById('estRange');
+      const estSelected = document.getElementById('estSelected');
+      const estMailBtn = document.getElementById('estMailBtn');
+
+      let currentMult = 1;
+      let currentSizeName = 'Małe auto / Hatchback';
+
+      function round50(val) {
+        return Math.round(val / 50) * 50;
+      }
+
+      function updateEstimate() {
+        let minSum = 0;
+        let maxSum = 0;
+        const chosen = [];
+
+        checkboxes.forEach(cb => {
+          if (cb.checked) {
+            minSum += Number(cb.dataset.min) * currentMult;
+            maxSum += Number(cb.dataset.max) * currentMult;
+            chosen.push(cb.value);
+          }
+        });
+
+        if (chosen.length === 0) {
+          estRange.textContent = 'Wybierz min. 1 usługę';
+          estSelected.textContent = 'Zaznacz usługę powyżej, aby zobaczyć widełki.';
+          estMailBtn.href = 'mailto:mat2blask@gmail.com?subject=' + encodeURIComponent('Zapytanie o detailing - ' + currentSizeName);
+          return;
+        }
+
+        const minRounded = round50(minSum);
+        const maxRounded = round50(maxSum);
+        estRange.textContent = `${minRounded.toLocaleString('pl-PL')} – ${maxRounded.toLocaleString('pl-PL')} zł`;
+        estSelected.textContent = `Wybrane: ${currentSizeName} • ${chosen.join(', ')}`;
+
+        const subject = `Zapytanie o wycenę: ${currentSizeName}`;
+        const body = `Dzień dobry,\n\nproszę o wycenę i wolny termin dla samochodu typu: ${currentSizeName}.\nInteresujące usługi:\n- ${chosen.join('\n- ')}\n\nMój telefon kontaktowy: `;
+        estMailBtn.href = `mailto:mat2blask@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      }
+
+      sizeButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          sizeButtons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentMult = Number(btn.dataset.mult);
+          currentSizeName = btn.dataset.name;
+          updateEstimate();
+        });
+      });
+
+      checkboxes.forEach(cb => cb.addEventListener('change', updateEstimate));
+      updateEstimate();
+    })();
+  </script>
+</body>
+</html>
