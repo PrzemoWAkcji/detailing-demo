@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mat2blask Premium Auto Detailing | Skierniewice</title>
   <meta name="description" content="Mat2blask Premium Auto Detailing Skierniewice – korekta lakieru, powłoki ceramiczne, przyciemnianie szyb, detailing wnętrza i renowacja skór. ul. Mszczonowska 18.">
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -16,9 +17,9 @@
       --border: #252b38;
       --text: #f3f5f8;
       --muted: #9aa3b2;
-      --accent: #d9a441;
-      --accent-hover: #ebb652;
-      --accent-soft: rgba(217, 164, 65, 0.14);
+      --accent: #f07d22;
+      --accent-hover: #ff913b;
+      --accent-soft: rgba(240, 125, 34, 0.14);
       --radius: 14px;
     }
 
@@ -34,7 +35,7 @@
 
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at 80% 0%, rgba(217, 164, 65, 0.08), transparent 45%), var(--bg);
+      background: radial-gradient(circle at 80% 0%, rgba(240, 125, 34, 0.10), transparent 45%), var(--bg);
       color: var(--text);
       line-height: 1.6;
       padding-bottom: 76px;
@@ -67,9 +68,23 @@
 
     .brand {
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      gap: 12px;
       text-decoration: none;
       color: var(--text);
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--accent);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
     }
 
     .brand-name {
@@ -171,7 +186,7 @@
       gap: 8px;
       padding: 6px 12px;
       background: var(--accent-soft);
-      border: 1px solid rgba(217, 164, 65, 0.35);
+      border: 1px solid rgba(240, 125, 34, 0.35);
       color: var(--accent);
       border-radius: 999px;
       font-size: 0.82rem;
@@ -323,7 +338,7 @@
     }
 
     .card:hover {
-      border-color: rgba(217, 164, 65, 0.55);
+      border-color: rgba(240, 125, 34, 0.55);
     }
 
     .card-num {
@@ -442,7 +457,7 @@
 
     .est-summary {
       background: var(--bg-card);
-      border: 1px solid rgba(217, 164, 65, 0.35);
+      border: 1px solid rgba(240, 125, 34, 0.35);
       border-radius: var(--radius);
       padding: 24px;
       display: flex;
@@ -464,32 +479,67 @@
       color: var(--muted);
     }
 
-    /* Gallery placeholder */
+    /* Gallery */
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
     }
 
-    .gallery-slot {
-      background: linear-gradient(135deg, #141821, #0e1118);
-      border: 1px dashed #323a4b;
+    .gallery-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 26px 20px;
-      min-height: 170px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      transition: border-color 0.2s, transform 0.2s;
     }
 
-    .gallery-slot strong {
-      font-size: 1rem;
+    .gallery-card:hover {
+      border-color: rgba(240, 125, 34, 0.6);
+      transform: translateY(-2px);
+    }
+
+    .gallery-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #0d1016;
+      overflow: hidden;
+    }
+
+    .gallery-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .gallery-body strong {
+      font-size: 1.02rem;
       color: var(--text);
     }
 
-    .gallery-slot span {
-      font-size: 0.84rem;
+    .gallery-body span {
+      font-size: 0.86rem;
       color: var(--muted);
+    }
+
+    .hero-photo {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+      display: block;
     }
 
     /* Contact */
@@ -587,8 +637,11 @@
   <header>
     <div class="container nav">
       <a href="#top" class="brand">
-        <span class="brand-name">Mat<span>2</span>blask</span>
-        <span class="brand-sub">Premium Auto Detailing</span>
+        <img src="assets/logo.jpg" alt="Mat2blask logo" class="brand-logo">
+        <span class="brand-text">
+          <span class="brand-name">Mat<span>2</span>blask</span>
+          <span class="brand-sub">Premium Auto Detailing</span>
+        </span>
       </a>
       <ul class="nav-links">
         <li><a href="#uslugi">Usługi</a></li>
@@ -630,6 +683,7 @@
         </div>
 
         <aside class="hero-card">
+          <img src="assets/mustang.jpg" alt="Ford Mustang po detailingu w studiu Mat2blask Skierniewice" class="hero-photo">
           <h3>Dlaczego kierowcy oddają nam swoje auta</h3>
           <ul class="check-list">
             <li><span class="check-dot">✓</span><span><strong>Indywidualne podejście do lakieru</strong> — przed pracą oceniamy stan powłoki i dobieramy bezpieczną metodę polerowania.</span></li>
@@ -747,23 +801,44 @@
       <div class="container">
         <div class="section-head">
           <div class="section-kicker">Portfolio</div>
-          <h2>Nasze realizacje</h2>
-          <p class="section-desc">Wersja robocza — tutaj wpinamy Wasze prawdziwe zdjęcia „Przed i Po” z Facebooka oraz studia.</p>
+          <h2>Wybrane realizacje ze studia</h2>
+          <p class="section-desc">Prawdziwe auta i materiały z naszego profilu na Facebooku — ponad 1170 obserwujących kierowców ze Skierniewic i okolic.</p>
         </div>
 
         <div class="gallery-grid">
-          <div class="gallery-slot">
-            <strong>Korekta lakieru + Ceramika</strong>
-            <span>[Miejsce na zdjęcie 1 z Waszych realizacji w Skierniewicach]</span>
-          </div>
-          <div class="gallery-slot">
-            <strong>Przyciemnianie szyb</strong>
-            <span>[Miejsce na zdjęcie 2 z Waszych realizacji]</span>
-          </div>
-          <div class="gallery-slot">
-            <strong>Czyszczenie i impregnacja skór</strong>
-            <span>[Miejsce na zdjęcie 3 wnętrza „Przed / Po”]</span>
-          </div>
+          <article class="gallery-card">
+            <div class="gallery-media">
+              <img src="assets/mustang.jpg" alt="Czerwony Ford Mustang po pielęgnacji w Mat2blask">
+            </div>
+            <div class="gallery-body">
+              <strong>Ford Mustang — stała opieka detailingowa</strong>
+              <span>Regularne mycie detailingowe i pielęgnacja lakieru dla stałych klientów.</span>
+            </div>
+          </article>
+
+          <article class="gallery-card">
+            <div class="gallery-media">
+              <img src="assets/mazda6.jpg" alt="Mazda 6 uprana i dokładnie umyta w Mat2blask" style="object-position: center 42%;">
+            </div>
+            <div class="gallery-body">
+              <strong>Mazda 6 — czyszczenie wnętrza i mycie</strong>
+              <span>Dokładne mycie karoserii oraz pranie i odświeżenie całego wnętrza.</span>
+            </div>
+          </article>
+
+          <article class="gallery-card">
+            <div class="gallery-media">
+              <img src="assets/wywiad-96sto.jpg" alt="Mat2blask w materiale Skierniewiccy Przedsiębiorcy 96STO - Z brudu w lustro">
+            </div>
+            <div class="gallery-body">
+              <strong>„Z brudu w lustro” — reportaż 96STO</strong>
+              <span>Kulisy naszej pracy przy korekcie lakieru i aplikacji powłok ochronnych w Skierniewicach.</span>
+            </div>
+          </article>
+        </div>
+
+        <div style="margin-top:24px;">
+          <a href="https://facebook.com/mat2blask" target="_blank" rel="noopener" class="btn btn-secondary">Zobacz wszystkie realizacje na Facebooku →</a>
         </div>
       </div>
     </section>
