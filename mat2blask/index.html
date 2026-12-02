@@ -978,7 +978,7 @@
     <section id="wycena">
       <div class="container">
         <div class="section-head">
-          <div class="section-kicker">Kalkulator wstępny</div>
+          <div class="section-kicker">Konfigurator wyceny</div>
           <h2>Dobierz pakiet dla swojego auta</h2>
           <p class="section-desc">Wybierz gabaryt pojazdu oraz interesujące usługi, żeby wysłać gotowe zapytanie o wycenę.</p>
         </div>
@@ -987,38 +987,39 @@
           <div>
             <span class="est-label">1. Wybierz gabaryt samochodu</span>
             <div class="size-pills" id="sizePills">
-              <button type="button" class="pill-btn active" data-mult="1" data-name="Małe auto / Hatchback">Małe auto<span>np. Polo, Yaris, Golf</span></button>
-              <button type="button" class="pill-btn" data-mult="1.15" data-name="Sedan / Kombi">Sedan / Kombi<span>np. Passat, BMW 3, A4</span></button>
-              <button type="button" class="pill-btn" data-mult="1.35" data-name="SUV / Van">SUV / Van<span>np. Tiguan, Q5, X5</span></button>
+              <button type="button" class="pill-btn active" data-name="Małe auto / Hatchback">Małe auto<span>np. Polo, Yaris, Golf</span></button>
+              <button type="button" class="pill-btn" data-name="Sedan / Kombi">Sedan / Kombi<span>np. Passat, BMW 3, A4</span></button>
+              <button type="button" class="pill-btn" data-name="SUV / Van">SUV / Van<span>np. Tiguan, Q5, X5</span></button>
             </div>
 
             <span class="est-label">2. Wybierz usługi (możesz zaznaczyć kilka)</span>
             <div class="service-checks" id="serviceChecks">
               <label class="srv-option">
-                <span class="srv-left"><input type="checkbox" value="Korekta lakieru (odświeżenie)" data-min="800" data-max="1500" checked> Korekta i polerowanie lakieru</span>
-                <span>od 800 zł</span>
+                <span class="srv-left"><input type="checkbox" value="Korekta lakieru (odświeżenie)" checked> Korekta i polerowanie lakieru</span>
+                <span style="color:var(--muted);font-size:0.82rem;">Wycena indyw.</span>
               </label>
               <label class="srv-option">
-                <span class="srv-left"><input type="checkbox" value="Powłoka ceramiczna" data-min="1200" data-max="2800"> Powłoka ceramiczna</span>
-                <span>od 1 200 zł</span>
+                <span class="srv-left"><input type="checkbox" value="Powłoka ceramiczna"> Powłoka ceramiczna</span>
+                <span style="color:var(--muted);font-size:0.82rem;">Wycena indyw.</span>
               </label>
               <label class="srv-option">
-                <span class="srv-left"><input type="checkbox" value="Przyciemnianie szyb" data-min="450" data-max="900"> Przyciemnianie szyb</span>
-                <span>od 450 zł</span>
+                <span class="srv-left"><input type="checkbox" value="Przyciemnianie szyb"> Przyciemnianie szyb</span>
+                <span style="color:var(--muted);font-size:0.82rem;">Wycena indyw.</span>
               </label>
               <label class="srv-option">
-                <span class="srv-left"><input type="checkbox" value="Detailing wnętrza / skóry" data-min="400" data-max="850"> Detailing wnętrza / pranie i skóry</span>
-                <span>od 400 zł</span>
+                <span class="srv-left"><input type="checkbox" value="Detailing wnętrza / skóry"> Detailing wnętrza / pranie i skóry</span>
+                <span style="color:var(--muted);font-size:0.82rem;">Wycena indyw.</span>
               </label>
             </div>
           </div>
 
           <div class="est-summary">
             <div>
-              <span class="est-label">Orientacyjne widełki rynkowe</span>
-              <div class="est-price" id="estRange">800 – 1 500 zł</div>
-              <p class="est-note" id="estSelected" style="margin-top:10px;">Wybrane: Małe auto / Hatchback • Korekta lakieru</p>
-              <p class="est-note" style="margin-top:8px;">* Wstępny szacunek poglądowy — dokładną wycenę potwierdzamy po krótkich oględzinach auta w studiu lub na podstawie zdjęć.</p>
+              <span class="est-label">Twoja konfiguracja do wyceny</span>
+              <div class="est-price" id="estRange" style="font-size:1.75rem;">1 usługa • Małe auto / Hatchback</div>
+              <p class="est-note" id="estSelected" style="margin-top:8px;">Wybrane: Małe auto / Hatchback • Korekta lakieru (odświeżenie)</p>
+              <input type="text" id="carModel" placeholder="Opcjonalnie: marka, model i rocznik (np. Audi A4, 2020)" style="width:100%; margin-top:14px; padding:11px 13px; border-radius:10px; border:1px solid var(--border); background:var(--bg-elevated); color:var(--text); font-size:0.9rem; font-family:inherit;">
+              <p class="est-note" style="margin-top:10px;">* Wycenę oraz najbliższy wolny termin potwierdzamy indywidualnie po krótkich oględzinach auta lub rozmowie telefonicznej.</p>
             </div>
             <div style="display:grid; gap:10px;">
               <a id="estMailBtn" href="mailto:mat2blask@gmail.com" class="btn btn-primary">Wyślij konfigurację e-mailem</a>
@@ -1214,44 +1215,54 @@
     (function () {
       const sizeButtons = document.querySelectorAll('.pill-btn');
       const checkboxes = document.querySelectorAll('#serviceChecks input[type="checkbox"]');
+      const carModelInput = document.getElementById('carModel');
       const estRange = document.getElementById('estRange');
       const estSelected = document.getElementById('estSelected');
       const estMailBtn = document.getElementById('estMailBtn');
 
-      let currentMult = 1;
       let currentSizeName = 'Małe auto / Hatchback';
 
-      function round50(val) {
-        return Math.round(val / 50) * 50;
+      function formatCount(n) {
+        if (n === 1) return '1 usługa';
+        if (n >= 2 && n <= 4) return `${n} usługi`;
+        return `${n} usług`;
       }
 
       function updateEstimate() {
-        let minSum = 0;
-        let maxSum = 0;
         const chosen = [];
-
         checkboxes.forEach(cb => {
-          if (cb.checked) {
-            minSum += Number(cb.dataset.min) * currentMult;
-            maxSum += Number(cb.dataset.max) * currentMult;
-            chosen.push(cb.value);
-          }
+          if (cb.checked) chosen.push(cb.value);
         });
+
+        const model = carModelInput ? carModelInput.value.trim() : '';
 
         if (chosen.length === 0) {
           estRange.textContent = 'Wybierz min. 1 usługę';
-          estSelected.textContent = 'Zaznacz usługę powyżej, aby zobaczyć widełki.';
-          estMailBtn.href = 'mailto:mat2blask@gmail.com?subject=' + encodeURIComponent('Zapytanie o detailing - ' + currentSizeName);
+          estSelected.textContent = 'Zaznacz zakres prac powyżej, aby przygotować zapytanie.';
+          const bodyEmpty = `Dzień dobry,
+
+proszę o kontakt i wycenę dla samochodu typu: ${currentSizeName}${model ? '
+Samochód: ' + model : ''}.
+
+Mój telefon kontaktowy: `;
+          estMailBtn.href = `mailto:mat2blask@gmail.com?subject=${encodeURIComponent('Zapytanie o wycenę - ' + currentSizeName)}&body=${encodeURIComponent(bodyEmpty)}`;
           return;
         }
 
-        const minRounded = round50(minSum);
-        const maxRounded = round50(maxSum);
-        estRange.textContent = `${minRounded.toLocaleString('pl-PL')} – ${maxRounded.toLocaleString('pl-PL')} zł`;
-        estSelected.textContent = `Wybrane: ${currentSizeName} • ${chosen.join(', ')}`;
+        estRange.textContent = `${formatCount(chosen.length)} • ${currentSizeName}`;
+        estSelected.textContent = `Wybrane: ${chosen.join(', ')}`;
 
-        const subject = `Zapytanie o wycenę: ${currentSizeName}`;
-        const body = `Dzień dobry,\n\nproszę o wycenę i wolny termin dla samochodu typu: ${currentSizeName}.\nInteresujące usługi:\n- ${chosen.join('\n- ')}\n\nMój telefon kontaktowy: `;
+        const subject = `Zapytanie o wycenę: ${model ? model + ' (' + currentSizeName + ')' : currentSizeName}`;
+        const body = `Dzień dobry,
+
+proszę o wycenę i wolny termin.
+Gabaryt auta: ${currentSizeName}${model ? '
+Samochód: ' + model : ''}
+Interesujące usługi:
+- ${chosen.join('
+- ')}
+
+Mój telefon kontaktowy: `;
         estMailBtn.href = `mailto:mat2blask@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       }
 
@@ -1259,13 +1270,13 @@
         btn.addEventListener('click', () => {
           sizeButtons.forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
-          currentMult = Number(btn.dataset.mult);
           currentSizeName = btn.dataset.name;
           updateEstimate();
         });
       });
 
       checkboxes.forEach(cb => cb.addEventListener('change', updateEstimate));
+      if (carModelInput) carModelInput.addEventListener('input', updateEstimate);
       updateEstimate();
     })();
   </script>

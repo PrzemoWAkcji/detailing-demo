@@ -896,38 +896,39 @@
           <div>
             <span class="est-label">1. Wybierz gabaryt pojazdu</span>
             <div class="size-pills" id="sizePills">
-              <button type="button" class="pill-btn active" data-mult="1" data-name="Auto miejskie / Hatchback">Miejskie<span>np. Yaris, Polo, Golf</span></button>
-              <button type="button" class="pill-btn" data-mult="1.15" data-name="Sedan / Kombi">Sedan / Kombi<span>np. Passat, Octavia, A4</span></button>
-              <button type="button" class="pill-btn" data-mult="1.3" data-name="SUV / Van / Bus">SUV / Van<span>np. Tiguan, Q5, Transporter</span></button>
+              <button type="button" class="pill-btn active" data-name="Auto miejskie / Hatchback">Miejskie<span>np. Yaris, Polo, Golf</span></button>
+              <button type="button" class="pill-btn" data-name="Sedan / Kombi">Sedan / Kombi<span>np. Passat, Octavia, A4</span></button>
+              <button type="button" class="pill-btn" data-name="SUV / Van / Bus">SUV / Van<span>np. Tiguan, Q5, Transporter</span></button>
             </div>
 
             <span class="est-label">2. Wybierz interesujące usługi</span>
             <div class="service-checks" id="serviceChecks">
               <label class="srv-option">
-                <span class="srv-left"><input type="checkbox" value="Ekologiczne mycie parowe z zewnątrz" data-min="80" data-max="150" checked> Ekologiczne mycie parowe karoserii</span>
-                <span>od 80 zł</span>
+                <span class="srv-left"><input type="checkbox" value="Ekologiczne mycie parowe z zewnątrz" checked> Ekologiczne mycie parowe karoserii</span>
+                <span style="color:var(--muted);font-size:0.82rem;">Wycena indyw.</span>
               </label>
               <label class="srv-option">
-                <span class="srv-left"><input type="checkbox" value="Czyszczenie wnętrza i plastików" data-min="90" data-max="180"> Czyszczenie wnętrza, szyb i plastików</span>
-                <span>od 90 zł</span>
+                <span class="srv-left"><input type="checkbox" value="Czyszczenie wnętrza i plastików"> Czyszczenie wnętrza, szyb i plastików</span>
+                <span style="color:var(--muted);font-size:0.82rem;">Wycena indyw.</span>
               </label>
               <label class="srv-option">
-                <span class="srv-left"><input type="checkbox" value="Pranie tapicerki i dezynfekcja parowa" data-min="250" data-max="450"> Pranie tapicerki i dezynfekcja parowa</span>
-                <span>od 250 zł</span>
+                <span class="srv-left"><input type="checkbox" value="Pranie tapicerki i dezynfekcja parowa"> Pranie tapicerki i dezynfekcja parowa</span>
+                <span style="color:var(--muted);font-size:0.82rem;">Wycena indyw.</span>
               </label>
               <label class="srv-option">
-                <span class="srv-left"><input type="checkbox" value="Kompleksowe odświeżenie do sprzedaży" data-min="350" data-max="650"> Pakiet odświeżenia auta do sprzedaży</span>
-                <span>od 350 zł</span>
+                <span class="srv-left"><input type="checkbox" value="Kompleksowe odświeżenie do sprzedaży"> Pakiet odświeżenia auta do sprzedaży</span>
+                <span style="color:var(--muted);font-size:0.82rem;">Wycena indyw.</span>
               </label>
             </div>
           </div>
 
           <div class="est-summary">
             <div>
-              <span class="est-label">Orientacyjne widełki rynkowe</span>
-              <div class="est-price" id="estRange">100 – 150 zł</div>
-              <p class="est-note" id="estSelected" style="margin-top:10px;">Wybrane: Auto miejskie / Hatchback • Ekologiczne mycie parowe z zewnątrz</p>
-              <p class="est-note" style="margin-top:8px;">* Szacunek poglądowy — dokładną cenę ustalamy na miejscu w zależności od stopnia zabrudzenia.</p>
+              <span class="est-label">Twoja konfiguracja do wyceny</span>
+              <div class="est-price" id="estRange" style="font-size:1.75rem;">1 usługa • Auto miejskie / Hatchback</div>
+              <p class="est-note" id="estSelected" style="margin-top:8px;">Wybrane: Auto miejskie / Hatchback • Ekologiczne mycie parowe z zewnątrz</p>
+              <input type="text" id="carModel" placeholder="Opcjonalnie: marka, model i rocznik (np. Audi A4, 2020)" style="width:100%; margin-top:14px; padding:11px 13px; border-radius:10px; border:1px solid var(--border); background:var(--bg-elevated); color:var(--text); font-size:0.9rem; font-family:inherit;">
+              <p class="est-note" style="margin-top:10px;">* Wycenę oraz najbliższy wolny termin potwierdzamy indywidualnie po krótkich oględzinach auta lub rozmowie telefonicznej.</p>
             </div>
             <div style="display:grid; gap:10px;">
               <a id="estMailBtn" href="mailto:autoodnowa.lomza@gmail.com" class="btn btn-primary">Wyślij zapytanie e-mailem</a>
@@ -1072,44 +1073,54 @@
     (function () {
       const sizeButtons = document.querySelectorAll('.pill-btn');
       const checkboxes = document.querySelectorAll('#serviceChecks input[type="checkbox"]');
+      const carModelInput = document.getElementById('carModel');
       const estRange = document.getElementById('estRange');
       const estSelected = document.getElementById('estSelected');
       const estMailBtn = document.getElementById('estMailBtn');
 
-      let currentMult = 1;
       let currentSizeName = 'Auto miejskie / Hatchback';
 
-      function round10(val) {
-        return Math.round(val / 10) * 10;
+      function formatCount(n) {
+        if (n === 1) return '1 usługa';
+        if (n >= 2 && n <= 4) return `${n} usługi`;
+        return `${n} usług`;
       }
 
       function updateEstimate() {
-        let minSum = 0;
-        let maxSum = 0;
         const chosen = [];
-
         checkboxes.forEach(cb => {
-          if (cb.checked) {
-            minSum += Number(cb.dataset.min) * currentMult;
-            maxSum += Number(cb.dataset.max) * currentMult;
-            chosen.push(cb.value);
-          }
+          if (cb.checked) chosen.push(cb.value);
         });
+
+        const model = carModelInput ? carModelInput.value.trim() : '';
 
         if (chosen.length === 0) {
           estRange.textContent = 'Wybierz min. 1 usługę';
-          estSelected.textContent = 'Zaznacz usługę powyżej, aby zobaczyć widełki.';
-          estMailBtn.href = 'mailto:autoodnowa.lomza@gmail.com?subject=' + encodeURIComponent('Zapytanie o termin - ' + currentSizeName);
+          estSelected.textContent = 'Zaznacz zakres prac powyżej, aby przygotować zapytanie.';
+          const bodyEmpty = `Dzień dobry,
+
+proszę o kontakt i wycenę dla samochodu typu: ${currentSizeName}${model ? '
+Samochód: ' + model : ''}.
+
+Mój telefon kontaktowy: `;
+          estMailBtn.href = `mailto:autoodnowa.lomza@gmail.com?subject=${encodeURIComponent('Zapytanie o wycenę - ' + currentSizeName)}&body=${encodeURIComponent(bodyEmpty)}`;
           return;
         }
 
-        const minRounded = round10(minSum);
-        const maxRounded = round10(maxSum);
-        estRange.textContent = `${minRounded.toLocaleString('pl-PL')} – ${maxRounded.toLocaleString('pl-PL')} zł`;
-        estSelected.textContent = `Wybrane: ${currentSizeName} • ${chosen.join(', ')}`;
+        estRange.textContent = `${formatCount(chosen.length)} • ${currentSizeName}`;
+        estSelected.textContent = `Wybrane: ${chosen.join(', ')}`;
 
-        const subject = `Zapytanie o wycenę: ${currentSizeName}`;
-        const body = `Dzień dobry,\n\nproszę o wycenę i wolny termin dla samochodu typu: ${currentSizeName}.\nInteresujące usługi:\n- ${chosen.join('\n- ')}\n\nMój telefon kontaktowy: `;
+        const subject = `Zapytanie o wycenę: ${model ? model + ' (' + currentSizeName + ')' : currentSizeName}`;
+        const body = `Dzień dobry,
+
+proszę o wycenę i wolny termin.
+Gabaryt auta: ${currentSizeName}${model ? '
+Samochód: ' + model : ''}
+Interesujące usługi:
+- ${chosen.join('
+- ')}
+
+Mój telefon kontaktowy: `;
         estMailBtn.href = `mailto:autoodnowa.lomza@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       }
 
@@ -1117,13 +1128,13 @@
         btn.addEventListener('click', () => {
           sizeButtons.forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
-          currentMult = Number(btn.dataset.mult);
           currentSizeName = btn.dataset.name;
           updateEstimate();
         });
       });
 
       checkboxes.forEach(cb => cb.addEventListener('change', updateEstimate));
+      if (carModelInput) carModelInput.addEventListener('input', updateEstimate);
       updateEstimate();
     })();
   </script>
