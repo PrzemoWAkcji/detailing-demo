@@ -1237,13 +1237,9 @@
         if (chosen.length === 0) {
           estRange.textContent = 'Wybierz min. 1 usługę';
           estSelected.textContent = 'Zaznacz zakres prac powyżej, aby przygotować zapytanie.';
-          const bodyEmpty = `Dzień dobry,
-
-proszę o kontakt i wycenę dla samochodu typu: ${currentSizeName}${model ? '
-Samochód: ' + model : ''}.
-
-Mój telefon kontaktowy: `;
-          estMailBtn.href = `mailto:kontakt@dsgarage.pl?subject=${encodeURIComponent('Zapytanie o wycenę - ' + currentSizeName)}&body=${encodeURIComponent(bodyEmpty)}`;
+          const modelLine = model ? '\nSamochód: ' + model : '';
+          const bodyEmpty = 'Dzień dobry,\n\nproszę o kontakt i wycenę dla samochodu typu: ' + currentSizeName + modelLine + '.\n\nMój telefon kontaktowy: ';
+          estMailBtn.href = 'mailto:kontakt@dsgarage.pl?subject=' + encodeURIComponent('Zapytanie o wycenę - ' + currentSizeName) + '&body=' + encodeURIComponent(bodyEmpty);
           return;
         }
 
@@ -1251,17 +1247,9 @@ Mój telefon kontaktowy: `;
         estSelected.textContent = `Wybrane: ${chosen.join(', ')}`;
 
         const subject = `Zapytanie o wycenę: ${model ? model + ' (' + currentSizeName + ')' : currentSizeName}`;
-        const body = `Dzień dobry,
-
-proszę o wycenę i wolny termin.
-Gabaryt auta: ${currentSizeName}${model ? '
-Samochód: ' + model : ''}
-Interesujące usługi:
-- ${chosen.join('
-- ')}
-
-Mój telefon kontaktowy: `;
-        estMailBtn.href = `mailto:kontakt@dsgarage.pl?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        const modelLine = model ? '\nSamochód: ' + model : '';
+        const body = 'Dzień dobry,\n\nproszę o wycenę i wolny termin.\nGabaryt auta: ' + currentSizeName + modelLine + '\nInteresujące usługi:\n- ' + chosen.join('\n- ') + '\n\nMój telefon kontaktowy: ';
+        estMailBtn.href = 'mailto:kontakt@dsgarage.pl?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       }
 
       sizeButtons.forEach(btn => {
