@@ -610,11 +610,8 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      cursor: pointer;
-      text-align: left;
+      text-decoration: none;
       color: inherit;
-      font-family: inherit;
-      padding: 0;
       transition: border-color 0.2s, transform 0.2s;
     }
 
@@ -673,77 +670,6 @@
     .gallery-body span {
       font-size: 0.86rem;
       color: var(--muted);
-    }
-
-    /* Lightbox modal */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(5, 7, 10, 0.88);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .lightbox.open {
-      display: flex;
-    }
-
-    .lightbox-panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      max-width: 760px;
-      width: 100%;
-      max-height: 92vh;
-      overflow-y: auto;
-      position: relative;
-    }
-
-    .lightbox-close {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: rgba(9, 11, 15, 0.88);
-      color: var(--text);
-      border: 1px solid var(--border);
-      font-size: 1.2rem;
-      line-height: 1;
-      cursor: pointer;
-      z-index: 2;
-    }
-
-    .lightbox-close:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .lightbox-img {
-      width: 100%;
-      max-height: 62vh;
-      object-fit: contain;
-      background: #07090d;
-      display: block;
-    }
-
-    .lightbox-info {
-      padding: 20px 24px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .lightbox-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 6px;
     }
 
     /* FAQ */
@@ -1066,29 +992,31 @@
         </div>
 
         <div class="gallery-grid">
-          <button type="button" class="gallery-card" data-img="assets/mustang.jpg" data-title="Ford Mustang — stała opieka detailingowa" data-desc="Regularne mycie detailingowe i pielęgnacja lakieru dla stałych klientów studia Mat2blask w Skierniewicach." data-service="Korekta lakieru (odświeżenie)">
+          <!-- Po zalogowaniu na FB można podmienić href na bezpośredni URL tej rolki -->
+          <a href="https://www.facebook.com/mat2blask/reels/" target="_blank" rel="noopener" class="gallery-card">
             <div class="gallery-media">
               <img src="assets/mustang.jpg" alt="Czerwony Ford Mustang po pielęgnacji w Mat2blask">
-              <span class="gallery-zoom">Powiększ ↗</span>
+              <span class="gallery-zoom">Obejrzyj na FB ↗</span>
             </div>
             <div class="gallery-body">
               <strong>Ford Mustang — stała opieka detailingowa</strong>
               <span>Regularne mycie detailingowe i pielęgnacja lakieru dla stałych klientów.</span>
             </div>
-          </button>
+          </a>
 
-          <button type="button" class="gallery-card" data-img="assets/mazda6.jpg" data-title="Mazda 6 — czyszczenie wnętrza i mycie" data-desc="Dokładne mycie detailingowe karoserii oraz pranie i odświeżenie całego wnętrza w studiu przy ul. Mszczonowskiej 18." data-service="Detailing wnętrza / skóry">
+          <!-- Po zalogowaniu na FB można podmienić href na bezpośredni URL tej rolki -->
+          <a href="https://www.facebook.com/mat2blask/reels/" target="_blank" rel="noopener" class="gallery-card">
             <div class="gallery-media">
               <img src="assets/mazda6.jpg" alt="Mazda 6 uprana i dokładnie umyta w Mat2blask" style="object-position: center 42%;">
-              <span class="gallery-zoom">Powiększ ↗</span>
+              <span class="gallery-zoom">Obejrzyj na FB ↗</span>
             </div>
             <div class="gallery-body">
               <strong>Mazda 6 — czyszczenie wnętrza i mycie</strong>
               <span>Dokładne mycie karoserii oraz pranie i odświeżenie całego wnętrza.</span>
             </div>
-          </button>
+          </a>
 
-          <a href="https://www.instagram.com/mat2blask/" target="_blank" rel="noopener" class="gallery-card" style="text-decoration:none; justify-content:space-between; background:linear-gradient(145deg, #161a23, #11141b);">
+          <a href="https://www.instagram.com/mat2blask/" target="_blank" rel="noopener" class="gallery-card" style="justify-content:space-between; background:linear-gradient(145deg, #161a23, #11141b);">
             <div class="gallery-media" style="display:flex; align-items:center; justify-content:center; padding:24px; background:#0d1016;">
               <img src="assets/logo.jpg" alt="Mat2blask na Instagramie" style="width:110px; height:110px; border-radius:50%; border:2px solid var(--accent); object-fit:cover;">
               <span class="gallery-zoom">Instagram ↗</span>
@@ -1193,21 +1121,6 @@
     <a href="#wycena" class="btn btn-secondary btn-sm">Wycena online</a>
   </div>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
-    <div class="lightbox-panel">
-      <button type="button" class="lightbox-close" id="lbClose" aria-label="Zamknij podgląd">×</button>
-      <img src="" alt="" class="lightbox-img" id="lbImg">
-      <div class="lightbox-info">
-        <strong id="lbTitle" style="font-size:1.15rem;"></strong>
-        <p id="lbDesc" style="color:var(--muted); font-size:0.94rem;"></p>
-        <div class="lightbox-actions">
-          <a href="#wycena" class="btn btn-primary btn-sm" id="lbQuoteBtn">Wyceń podobną usługę</a>
-          <a href="https://facebook.com/mat2blask" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Więcej zdjęć na Facebooku</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <script>
     (function () {
       const sizeButtons = document.querySelectorAll('.pill-btn');
@@ -1265,49 +1178,6 @@
 
       checkboxes.forEach(cb => cb.addEventListener('change', updateEstimate));
       updateEstimate();
-
-      // Lightbox dla klikalnego portfolio
-      const lightbox = document.getElementById('lightbox');
-      const lbImg = document.getElementById('lbImg');
-      const lbTitle = document.getElementById('lbTitle');
-      const lbDesc = document.getElementById('lbDesc');
-      const lbClose = document.getElementById('lbClose');
-      const lbQuoteBtn = document.getElementById('lbQuoteBtn');
-
-      function closeLightbox() {
-        lightbox.classList.remove('open');
-        document.body.style.overflow = '';
-      }
-
-      document.querySelectorAll('.gallery-card[data-img]').forEach(card => {
-        card.addEventListener('click', () => {
-          lbImg.src = card.dataset.img;
-          lbImg.alt = card.dataset.title;
-          lbTitle.textContent = card.dataset.title;
-          lbDesc.textContent = card.dataset.desc;
-          lbQuoteBtn.dataset.service = card.dataset.service || '';
-          lightbox.classList.add('open');
-          document.body.style.overflow = 'hidden';
-        });
-      });
-
-      lbClose.addEventListener('click', closeLightbox);
-      lightbox.addEventListener('click', e => {
-        if (e.target === lightbox) closeLightbox();
-      });
-      document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
-      });
-      lbQuoteBtn.addEventListener('click', () => {
-        const targetService = lbQuoteBtn.dataset.service;
-        if (targetService) {
-          checkboxes.forEach(cb => {
-            cb.checked = cb.value === targetService;
-          });
-          updateEstimate();
-        }
-        closeLightbox();
-      });
     })();
   </script>
 </body>
